@@ -234,4 +234,6 @@ python -m unittest discover -s tests -p test_all.py -k TestTaskScheduler -k Test
 - [源码导读](.github/runtime-guide.md) · [设计决策](DESIGN.md) · [原版长文与历史压测记录](https://github.com/DavidDQH/AgentWorkbench/blob/dc3643f1e4db508cea1930d0cf841d333fcbdc2f/README.md)
 - [完整技术报告 PDF](docs/miniagent_report_full.pdf) · [工程问答 PDF](docs/miniagent_interview.pdf) · [报告源文件](report/)
 
-智能体实现、原始测试和技术报告来自 [aitachi/miniagent](https://github.com/aitachi/miniagent/tree/f263014e8379e55d44f5414bf716b180e5da9264)。AgentWorkbench 补充了按任务路径组织的说明、故障场景分析、接口示例和离线验证记录。
+设计与决策详情见 [`DESIGN.md`](DESIGN.md)，完整论证见[技术报告 PDF](https://github.com/aitachi/miniagent/blob/main/docs/miniagent_report_full.pdf)。
+
+素材来源：《Agent 模块化设计教程 v2》· kimi-code v0.34 · hermes-agent 0.18.0。
