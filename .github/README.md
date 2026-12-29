@@ -1,10 +1,10 @@
 # AgentWorkbench
 
-用一个 Python 编程智能体研究三个工程问题：一次任务如何推进、用户叫停时哪些动作仍会执行、服务重启后怎样恢复现场。
+**Python 编程智能体的运行机制与稳定性实验**
 
-本仓库 Fork 自 [aitachi/miniagent](https://github.com/aitachi/miniagent)，研读基线为 [f263014](https://github.com/aitachi/miniagent/tree/f263014e8379e55d44f5414bf716b180e5da9264)。AgentWorkbench 是这份学习分支的名字。原实现、测试和报告保留上游署名，Python 包名仍为 `miniagent`。本分支新增这份分层导读与验证记录。
+从一次代码修改任务出发，跟踪模型如何选择工具、执行操作并保存结果。重点观察三个场景：同一请求重复提交、工具执行中途取消、服务重启后恢复会话。
 
-[上游项目说明及运行方式](../README.md) · [设计文档](../DESIGN.md) · [测试目录](../tests/)
+[快速开始](../README.md) · [架构设计](../DESIGN.md) · [离线验证](#离线验证) · [测试用例](../tests/)
 
 ## 从一次请求读懂四层代码
 
@@ -50,3 +50,7 @@ python -m unittest discover -s tests -p test_all.py -k TestTaskScheduler -k Test
 - 客户端不再消费响应后，模型供应商是否真的停止推理？需要供应商侧的请求状态和用量记录验证。
 - 多实例部署时，同一会话是否仍然串行？当前验证只覆盖单机调度和 SQLite 多连接。
 - 子智能体拥有独立的消息列表，但共享工作目录。路径检查也不能替代操作系统级隔离。运行工具时请使用独立、可丢弃的测试目录。
+
+## 来源与致谢
+
+智能体实现、原始测试及技术报告来自 [aitachi/miniagent](https://github.com/aitachi/miniagent/tree/f263014e8379e55d44f5414bf716b180e5da9264)。AgentWorkbench 补充了分层源码导读、取消流程分析和离线验证记录。
